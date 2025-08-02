@@ -1,0 +1,454 @@
+@use "sass:color";
+
+// --- Variables ---
+// Brand Colors
+$primary-color: #4CAF50; // A vibrant green, often associated with agriculture/freshness
+$secondary-color: #FFC107; // A warm yellow for accents
+$accent-blue: #2196F3; // For links, focus states, and calls to action
+$cancel-red: #ed2323;
+
+// Neutrals
+$text-dark: #333333;
+$text-medium: #666666;
+$text-light: #999999;
+$background-light: #F8F9FA;
+$card-background: #FFFFFF;
+$border-light: #E0E0E0;
+$danger-color: #EF5350; // For delete/error actions
+
+// Shadows
+$shadow-sm: rgba(0, 0, 0, 0.08); // Subtle shadow
+$shadow-md: rgba(0, 0, 0, 0.15); // More pronounced shadow
+
+// Spacing
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 18px;
+
+// Border Radius
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+
+// --- Mixins ---
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin card-style {
+    background-color: $card-background;
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 15px $shadow-sm;
+    padding: $spacing-lg;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px $shadow-md;
+    }
+}
+
+@mixin input-field {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $border-light;
+    border-radius: $radius-md;
+    font-size: 1rem;
+    color: $text-dark;
+    background-color: color.adjust($background-light, $lightness: 2%);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+        outline: none;
+        border-color: $accent-blue;
+        box-shadow: 0 0 0 3px rgba($accent-blue, 0.2);
+    }
+}
+
+@mixin button-variant($bg-color, $text-color: #fff, $hover-lightness-change: 10%) {
+    padding: $spacing-sm $spacing-md;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: $bg-color;
+    color: $text-color;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    &:hover:not(:disabled) {
+        background-color: color.adjust($bg-color, $lightness: -$hover-lightness-change);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(black, 0.15);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+// --- Base Styles ---
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: $background-light;
+    color: $text-dark;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: $text-dark;
+    font-weight: 700;
+}
+
+// --- Full Page Container ---
+.edit-product-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures the container takes at least the full viewport height */
+    background-color: $background-light; /* Ensure background color fills the whole page */
+    min-width: 1595px;
+    width: 100%;
+}
+
+// --- Navbar Styles ---
+.navbar {
+    background-color: $card-background; /* White background */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+    padding: $spacing-sm $spacing-xl;
+    display: flex;
+    justify-content: space-between; /* Space out brand and back button */
+    align-items: center;
+    position: sticky; /* Makes navbar stick to the top */
+    top: 0;
+    z-index: 1000; /* Ensure it's above other content */
+    width: 99.9%;
+    height: 90px;
+    box-sizing: border-box; /* Include padding in width calculation */
+
+    @media (max-width: 768px) {
+        padding: $spacing-sm $spacing-md;
+    }
+
+    .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: $primary-color; /* Green color for AgroSphere */
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .back-button {
+        @include button-variant($text-medium, #fff, 5%);
+        padding: $spacing-sm $spacing-md;
+        font-size: 0.9rem;
+        border-radius: $radius-sm;
+        box-shadow: 0 2px 5px $shadow-sm;
+
+        &:hover {
+            background-color: color.adjust($text-medium, $lightness: -5%);
+        }
+    }
+}
+
+// --- Page Layout ---
+.edit-product-page {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allows it to take remaining vertical space */
+    padding: $spacing-xl $spacing-md;
+    max-width: 1200px;
+    margin: $spacing-lg auto; /* Centers the content horizontally and adds vertical margin */
+    gap: $spacing-lg;
+    width: calc(100% - #{2 * $spacing-md}); /* Adjust width for padding on smaller screens */
+    box-sizing: border-box; /* Include padding in width */
+
+    @media (max-width: 768px) {
+        padding: $spacing-lg $spacing-sm;
+        gap: $spacing-md;
+        width: calc(100% - #{2 * $spacing-sm});
+    }
+}
+
+.loading-spinner,
+.error-message {
+    @include flex-center;
+    flex: 1;
+    font-size: 1.5rem;
+    color: $accent-blue;
+    background-color: $card-background;
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 15px $shadow-sm;
+    padding: $spacing-xl;
+    margin: $spacing-xl auto;
+    max-width: 600px;
+    text-align: center;
+}
+
+.error-message {
+    color: $danger-color;
+}
+
+// --- Header Section ---
+.edit-product-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centered the header content */
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg; /* Add space below the header */
+
+    h1 {
+        font-size: 2.8rem;
+        margin: 0;
+        color: $primary-color;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+
+        @media (max-width: 768px) {
+            font-size: 2rem;
+        }
+    }
+}
+
+// --- Main Content Area ---
+.edit-product-content {
+    display: grid;
+    gap: $spacing-lg;
+    grid-template-columns: 1fr 1fr;
+    flex-grow: 1;
+    justify-content: center; /* Center the grid items within the available space */
+
+    @media (max-width: 992px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// --- Form Section Cards ---
+.form-card {
+    @include card-style;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    margin: 0 auto; /* Center individual cards horizontally within their grid column */
+    max-width: 500px; /* Limit max-width for better readability on large screens */
+    width: 100%; /* Ensure it takes full width within its max-width */
+
+    h2 {
+        font-size: 1.8rem;
+        margin-bottom: $spacing-sm;
+        padding-bottom: $spacing-xs;
+        border-bottom: 2px solid color.adjust($primary-color, $lightness: 30%);
+        color: $accent-blue;
+        font-weight: 600;
+
+        @media (max-width: 768px) {
+            font-size: 1.5rem;
+        }
+    }
+}
+
+.form-group {
+    margin-bottom: $spacing-sm;
+
+    label {
+        display: block;
+        margin-bottom: $spacing-xs;
+        font-weight: 500;
+        color: $text-medium;
+        font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    textarea,
+    select {
+        @include input-field;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    select {
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23666666%22%20d%3D%22M287%2C197.398L146.2%2C56.6L5.4%2C197.398h281.6z%22%2F%3E%3C%2Fsvg%3E');
+        background-repeat: no-repeat;
+        background-position: right $spacing-md center;
+        background-size: 12px;
+        padding-right: $spacing-lg + $spacing-xs;
+    }
+}
+
+.form-row {
+    display: flex;
+    gap: $spacing-md;
+
+    .form-group {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+        gap: $spacing-sm;
+    }
+}
+
+// --- Image Specific Styles ---
+.image-preview {
+    margin-top: $spacing-sm;
+    border: 2px dashed $border-light;
+    border-radius: $radius-md;
+    padding: $spacing-sm;
+    @include flex-center;
+    background-color: color.adjust($background-light, $lightness: 3%);
+
+    img {
+        max-width: 150px;
+        max-height: 150px;
+        object-fit: contain;
+        border-radius: $radius-sm;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.file-input-wrapper {
+    display: flex;
+    gap: $spacing-xs;
+    align-items: center;
+    margin-top: $spacing-sm;
+    margin-bottom: $spacing-sm;
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+}
+
+.upload-button {
+    @include button-variant($accent-blue);
+    padding: $spacing-sm $spacing-md;
+    font-size: 0.95rem;
+    border-radius: $radius-md;
+    box-shadow: 0 2px 5px rgba($accent-blue, 0.15);
+
+    &:hover {
+        box-shadow: 0 3px 8px rgba($accent-blue, 0.25);
+    }
+}
+
+.clear-thumbnail-btn {
+    @include button-variant($danger-color, #fff, 8%);
+    padding: $spacing-xs $spacing-sm;
+    font-size: 0.9rem;
+    border-radius: $radius-sm;
+    width: 10rem;
+    height: 38px;
+    @include flex-center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba($danger-color, 0.2);
+
+    &:hover {
+        background-color: color.adjust($danger-color, $lightness: -8%);
+        box-shadow: 0 3px 8px rgba($danger-color, 0.3);
+    }
+}
+
+.image-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    padding-top: $spacing-xs;
+
+    .image-item {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        border: 1px solid $border-light;
+        border-radius: $radius-md;
+        overflow: hidden;
+        @include flex-center;
+        background-color: #fafafa;
+        box-shadow: 0 1px 4px $shadow-sm;
+        transition: transform 0.2s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-image-btn {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: $danger-color;
+            color: #fff;
+            border: 2px solid $card-background;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            @include flex-center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            opacity: 0.9;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+            &:hover {
+                background-color: color.adjust($danger-color, $lightness: -8%);
+                transform: scale(1.1);
+            }
+        }
+    }
+}
+
+// --- Form Actions (Buttons) ---
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: $spacing-sm;
+    }
+
+    .save-btn {
+        @include button-variant($primary-color);
+        box-shadow: 0 4px 10px rgba($primary-color, 0.25);
+
+        &:hover {
+            box-shadow: 0 6px 15px rgba($primary-color, 0.35);
+        }
+    }
+
+    // You had a .cancel-btn in SCSS but not in JSX.
+    // Keeping it for consistency in SCSS in case you add it later.
+    .cancel-btn {
+        @include button-variant($cancel-red);
+        box-shadow: 0 2px 5px $shadow-sm;
+
+        &:hover {
+            background-color: color.adjust($text-light, $lightness: -10%);
+        }
+    }
+}

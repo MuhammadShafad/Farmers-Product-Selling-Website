@@ -1,0 +1,163 @@
+/* --- Form Styling --- */
+.form-container {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); /* Softer, more pronounced shadow */
+  max-width: 550px; /* Slightly adjusted max-width */
+  margin: 50px auto;
+  font-family: 'Inter', sans-serif; /* A more modern font choice */
+  color: #343a40; /* Darker text for better readability */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+
+  h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #4a69bd; /* A calming blue for the heading */
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .form-group {
+    margin-bottom: 25px; /* More vertical space between groups */
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600; /* Slightly bolder labels */
+      color: #495057; /* Slightly lighter than main text */
+      font-size: 1rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"], /* Added tel for phone numbers */
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px 18px; /* Generous padding for better touch targets and visual comfort */
+      border: 1px solid #ced4da; /* Light, neutral border */
+      border-radius: 8px; /* More rounded corners */
+      font-size: 1rem;
+      color: #495057;
+      background-color: #f8f9fa; /* Very light background for fields */
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      box-sizing: border-box; /* Ensures consistent sizing */
+
+      &:focus {
+        border-color: #6a8cd2; /* Brighter blue on focus */
+        box-shadow: 0 0 0 4px rgba(106, 140, 210, 0.25); /* More prominent, soft glow */
+        background-color: #ffffff; /* White background on focus */
+        outline: none;
+      }
+
+      &::placeholder {
+        color: #adb5bd; /* Lighter placeholder text */
+      }
+    }
+
+    textarea {
+      min-height: 120px; /* Taller text areas */
+      resize: vertical; /* Allow vertical resizing only */
+    }
+
+    select {
+      /* Custom select dropdown styling */
+      -webkit-appearance: none; /* Remove default browser styling for Chrome/Safari */
+      -moz-appearance: none; /* Remove default browser styling for Firefox */
+      appearance: none; /* Standard property */
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236c757d%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-5.6H18.6c-5%200-9.3%201.8-13.2%205.6-3.9%203.8-5.8%208.2-5.8%2013.2%200%205%201.9%209.2%205.8%2013.1l128%20128c3.8%203.8%208.1%205.7%2013.2%205.7s9.4-1.9%2013.2-5.7l128-128c3.8-3.9%205.7-8.1%205.7-13.1-.1-5-2-9.2-5.9-13.1z%22%2F%3E%3C%2Fsvg%3E'); /* Custom SVG arrow */
+      background-repeat: no-repeat;
+      background-position: right 15px center; /* Position arrow */
+      background-size: 14px auto; /* Size arrow */
+      padding-right: 40px; /* Space for the custom arrow */
+    }
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: center; /* Center the button(s) */
+    margin-top: 30px; /* More space above the button */
+
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      background-color: #4a69bd; /* Primary blue button */
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      min-width: 180px; /* Ensure a decent minimum width */
+
+      &:hover {
+        background-color: #3b5cb0; /* Darker blue on hover */
+        transform: translateY(-2px); /* Subtle lift */
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15); /* More prominent shadow on hover */
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .button-icon {
+        margin-right: 10px; /* Space between icon and text */
+        font-size: 1.3em; /* Slightly larger icon */
+      }
+    }
+  }
+
+  /* Messages */
+  .message {
+    padding: 12px 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+
+    &.success-message {
+      color: #1a7e31; /* Dark green text */
+      background-color: #e6ffed; /* Light green background */
+      border: 1px solid #c8e6c9; /* Green border */
+    }
+
+    &.error-message {
+      color: #9b2c2c; /* Dark red text */
+      background-color: #ffebeb; /* Light red background */
+      border: 1px solid #f2c8c8; /* Red border */
+    }
+  }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .form-container {
+    margin: 30px 15px; /* Adjust margin for smaller screens */
+    padding: 30px 25px;
+  }
+
+  .form-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 15px; /* Slightly less padding on smaller screens */
+  }
+
+  .button-group .submit-btn {
+    width: 100%; /* Full width button on small screens */
+    min-width: unset;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+  }
+}

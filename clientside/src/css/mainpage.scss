@@ -1,0 +1,391 @@
+// Use the new Sass module system
+@use "sass:color";
+
+// Variables
+$primary-color: #4CAF50;
+$secondary-color: #388E3C;
+$accent-color: #8BC34A;
+$text-color: #333;
+$light-gray: #f5f5f5;
+$medium-gray: #e0e0e0;
+$dark-gray: #757575;
+$white: #ffffff;
+$box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+$border-radius: 8px;
+$transition: all 0.3s ease;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-style {
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  transition: $transition;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Main Container
+.main-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: $text-color;
+  background-color: $light-gray;
+  min-width: 99.5rem;
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+// Navbar Styles
+.navbbar {
+  background-color: $white;
+  box-shadow: $box-shadow;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 0;
+
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-left: -11rem;
+      color: $primary-color;
+      cursor: pointer;
+    }
+
+    .search-filter-container {
+      display: flex;
+      flex-grow: 1;
+      max-width: 600px;
+      margin: 0 1.5rem;
+      margin-left: 32rem;
+      gap: 1rem;
+
+      .search-box {
+        flex-grow: 1;
+        position: relative;
+        @include flex-center;
+
+        .search-icon {
+          position: absolute;
+          left: 12px;
+          color: $dark-gray;
+        }
+
+        input {
+          width: 100%;
+          padding: 0.6rem 1rem 0.6rem 2.5rem;
+          color: $primary-color;
+          background-color: $light-gray;
+          border: 1px solid $medium-gray;
+          border-radius: $border-radius;
+          font-size: 1rem;
+          transition: $transition;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+          }
+        }
+      }
+
+      .category-filter {
+        select {
+          padding: 0.6rem 1rem;
+          border: 1px solid $medium-gray;
+          border-radius: $border-radius;
+          font-size: 1rem;
+          background-color: $white;
+          color: $primary-color;
+          cursor: pointer;
+          transition: $transition;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      margin-right: -11rem;
+      gap: 1rem;
+
+      .seller-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+        background-color: $primary-color;
+        color: $white;
+        border: none;
+        border-radius: $border-radius;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: $transition;
+
+        &:hover {
+          background-color: $secondary-color;
+        }
+
+        .nav-icon {
+          font-size: 1.2rem;
+        }
+      }
+
+      .profile-icon {
+        font-size: 2rem;
+        color: $primary-color;
+        cursor: pointer;
+        transition: $transition;
+
+        &:hover {
+          color: $secondary-color;
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+}
+
+// Products Section
+.products-section {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: $primary-color;
+    text-align: center;
+  }
+
+  .no-products {
+    text-align: center;
+    padding: 2rem;
+    background: $white;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+    font-size: 1.1rem;
+    color: $dark-gray;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+
+    .product-card {
+      @include card-style;
+      height: 100%;
+
+      .product-image {
+        height: 200px;
+        overflow: hidden;
+        border-bottom: 1px solid $medium-gray;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: $transition;
+
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+
+        .no-image {
+          @include flex-center;
+          height: 100%;
+          background: $medium-gray;
+          color: $dark-gray;
+          font-size: 1.1rem;
+        }
+      }
+
+      .product-info {
+        padding: 1.2rem;
+
+        .product-name {
+          font-size: 1.2rem;
+          margin-bottom: 0.5rem;
+          color: $text-color;
+          font-weight: 600;
+        }
+
+        .product-price {
+          font-size: 1.3rem;
+          font-weight: 700;
+          color: $primary-color;
+          margin-bottom: 0.5rem;
+        }
+
+        .product-meta {
+          font-size: 0.9rem;
+          color: $dark-gray;
+          margin-bottom: 0.3rem;
+        }
+
+        .buy-btn {
+          width: 100%;
+          padding: 0.7rem;
+          margin-top: 1rem;
+          background-color: $primary-color;
+          color: $white;
+          border: none;
+          border-radius: $border-radius;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: $transition;
+          @include flex-center;
+          gap: 0.5rem;
+
+          &:hover {
+            background-color: $secondary-color;
+          }
+
+          &:disabled {
+            background-color: $medium-gray;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Loading and Error States
+.loading, .error {
+  @include flex-center;
+  flex-direction: column;
+  height: 50vh;
+  font-size: 1.2rem;
+  text-align: center;
+
+  p {
+    margin-bottom: 1.5rem;
+  }
+
+  button {
+    padding: 0.7rem 1.5rem;
+    margin: 0.5rem;
+    border: none;
+    border-radius: $border-radius;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: $transition;
+
+    &:first-of-type {
+      background-color: $primary-color;
+      color: $white;
+
+      &:hover {
+        background-color: $secondary-color;
+      }
+    }
+
+    &:last-of-type {
+      background-color: $medium-gray;
+      color: $text-color;
+
+      &:hover {
+        background-color: color.adjust($medium-gray, $lightness: -10%);
+      }
+    }
+  }
+}
+
+// Buy Now Loader Animation
+.buy-now-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  height: 20px;
+
+  .block {
+    width: 8px;
+    height: 100%;
+    background-color: $white;
+    border-radius: 2px;
+    animation: bounce 1.2s infinite ease-in-out;
+
+    &:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scaleY(0.6);
+  }
+  40% {
+    transform: scaleY(1);
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    padding: 1rem;
+
+    .search-filter-container {
+      width: 100%;
+      margin: 1rem 0 !important;
+      flex-direction: column;
+    }
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    .logo {
+      font-size: 1.5rem !important;
+    }
+
+    .user-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

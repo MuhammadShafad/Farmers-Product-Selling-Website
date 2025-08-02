@@ -1,0 +1,181 @@
+@use "sass:color";
+
+// Use the same theme variables as login
+$primary-color: #2e7d32; // Deep green
+$accent-color: #4caf50; // Bright green
+$text-color: #263238; // Dark gray
+$light-gray: #f5f7f8; // Very light gray for background
+$white: #ffffff;
+$error-red: #c62828; // Red for errors
+$light-error-bg: #ffebee; // Light red background for error messages
+$transition: all 0.3s ease;
+
+// Main wrapper - same as login
+.auth-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffffff, #a0dea3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    overflow: auto;
+    padding: 2rem;
+    box-sizing: border-box;
+
+    .auth-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 100%;
+    }
+}
+
+// Card styling - matching login
+.auth-card {
+    background: white;
+    padding: 40px 35px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 475px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    border-top: 5px solid $primary-color;
+    margin: auto;
+}
+
+// Titles
+.auth-title {
+    font-size: 28px;
+    font-weight: 200;
+    color: $primary-color;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+// Form styling
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+
+    label {
+        font-size: 14px;
+        font-weight: 600;
+        color: $text-color;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        background-color: #f5f7f8;
+        font-size: 16px;
+        color: $text-color;
+        box-sizing: border-box;
+
+        &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        }
+
+        &.error {
+            border-color: $error-red;
+            box-shadow: 0 0 0 3px rgba($error-red, 0.1);
+        }
+    }
+}
+
+// Password wrapper
+.password-wrapper {
+    position: relative;
+
+    input {
+        padding-right: 50px;
+    }
+
+    .toggle-password-btn {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 12px;
+        color: #666;
+        user-select: none;
+        background: none;
+        border: none;
+        padding: 0;
+
+        &:hover {
+            color: $primary-color;
+        }
+    }
+}
+
+// Button styling
+.auth-button {
+    background-color: $primary-color;
+    color: $white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: none;
+    width: 100%;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+
+    &:hover {
+        background-color: color.adjust($primary-color, $lightness: -10%);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+}
+
+// Back to login link
+.back-to-login-link {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+
+    a {
+        color: $primary-color;
+        text-decoration: none;
+        font-weight: 900;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Error message styling
+.error-msg {
+    background-color: $light-error-bg;
+    color: $error-red;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    text-align: center;
+}

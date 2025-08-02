@@ -1,0 +1,79 @@
+.Toastify__toast-container {
+  z-index: 9999;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.Toastify__toast {
+  background: rgba(30, 30, 30, 0.85);
+  color: #f0f0f0;
+  border-radius: 10px;
+  padding: 14px 24px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  font-size: 1rem;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, opacity 0.3s ease;
+}
+
+/* Toast Types */
+.Toastify__toast--success {
+  background: rgba(56, 219, 56, 0.85);
+  border-left: 6px solid #4CAF50;
+  color: #f0f0f0;
+  box-shadow: 0 6px 15px rgba(21, 136, 25, 0.865);
+}
+
+.Toastify__toast--error {
+  background: rgba(214, 43, 43, 0.85);
+  border-left: 6px solid #F44336;
+  color: #f0f0f0;
+  box-shadow: 0 6px 15px rgba(244, 67, 54, 0.681);
+}
+
+.Toastify__toast--info {
+  background: rgba(30, 60, 120, 0.85);
+  border-left: 6px solid #2196F3;
+  box-shadow: 0 6px 15px rgba(33, 150, 243, 0.6);
+}
+
+.Toastify__toast--warning {
+  background: rgba(140, 90, 20, 0.85);
+  border-left: 6px solid #FF9800;
+  box-shadow: 0 6px 15px rgba(255, 152, 0, 0.6);
+}
+
+/* Progress Bar */
+.Toastify__progress-bar {
+  height: 4px;
+  border-radius: 4px;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
+}
+
+.Toastify__toast--success .Toastify__progress-bar {
+  background: #4CAF50;
+}
+
+.Toastify__toast--error .Toastify__progress-bar {
+  background: #F44336;
+}
+
+.Toastify__toast--info .Toastify__progress-bar {
+  background: #2196F3;
+}
+
+.Toastify__toast--warning .Toastify__progress-bar {
+  background: #FF9800;
+}
+
+/* Close Button */
+.Toastify__close-button {
+  color: #ddd;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1;
+}

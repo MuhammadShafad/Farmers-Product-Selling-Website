@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Ensure html and body take full height to avoid scroll issues on short content */
+html, body, #root { /* Assuming your React app mounts to #root */
+  height: 100%;
+}
+
+
+/* --- Navbar --- */
+.seller-navbar {
+  background-color: #ffffff; /* AgroSphere green */
+  padding: 15px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0; /* Sticks to the very top of the viewport */
+  z-index: 1000;
+  width: 100%; /* Ensures navbar spans the entire width of the page */
+}
+
+.seller-navbar .navbar-container {
+  min-width: 1550px; /* Increased max-width for content inside navbar */
+  height: 4.5rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px; /* Ample horizontal padding for content within the full-width bar */
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color:#218838; /* White logo */
+    letter-spacing: 1px;
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 15px;
+
+    .nav-btn {
+      background-color: #ffffff;
+      color: #28a745;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+
+      &:hover {
+        background-color: #e2e6ea;
+        color: #218838;
+      }
+
+      &.home-btn {
+        background-color: #f39c12; /* Orange for home */
+        color: white;
+        &:hover {
+          background-color: #e67e22;
+        }
+      }
+    }
+  }
+}
+
+/* --- Main Seller Page Layout --- */
+.seller-page-content {
+  max-width: 1300px; /* Matched with navbar-container for aligned content */
+  margin: 40px auto;
+  padding: 0 30px; /* Consistent padding with navbar-container */
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 30px; /* Space between cards */
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    gap: 25px;
+  }
+
+  /* Card Base Style */
+  .seller-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Helps push buttons to bottom */
+
+    h3 {
+      font-size: 1.7rem;
+      color: #28a745;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #e9ecef;
+      padding-bottom: 15px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      strong {
+        color: #495057;
+      }
+    }
+
+    .action-buttons {
+      margin-top: 25px; /* Space above buttons */
+      display: flex;
+      flex-wrap: wrap; /* Allow buttons to wrap */
+      gap: 10px; /* Space between buttons */
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+
+        &.primary-btn {
+          background-color: #007bff; /* Blue for primary actions */
+          color: white;
+          &:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+          }
+          .iiicon{
+            margin-right: 10px;
+          }
+        }
+
+        &.secondary-btn {
+          background-color: #6c757d; /* Gray for secondary actions */
+          color: white;
+          &:hover {
+            background-color: #5a6268;
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+
+  /* Specific styles for Product Section */
+  .product-section {
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px; /* Space below header */
+
+      h3 {
+        margin-bottom: 0; /* Override default h3 margin */
+        border-bottom: none; /* No border for inline header */
+        padding-bottom: 0;
+      }
+    }
+
+    .category-summary {
+      background-color: #f1f7f1; /* Light green background */
+      border: 1px solid #d4edda; /* Green border */
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+      margin-left: 12px;
+
+      h4 {
+        color: #218838;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      ul {
+        list-style: none; /* Remove bullet points */
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap; /* Allow categories to wrap */
+        gap: 15px 25px; /* Vertical and horizontal gap */
+
+        li {
+          font-size: 0.95rem;
+          color: #343a40;
+          strong {
+            color: #28a745;
+          }
+        }
+      }
+    }
+  }
+
+  /* Empty State Styling */
+  .empty-state {
+    text-align: center;
+    color: #6c757d;
+    padding: 40px 20px;
+    font-size: 1.1rem;
+    background-color: #f8f9fa; /* Matches page background */
+    border-radius: 8px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.03); /* Subtle inner shadow */
+    margin-top: 20px; /* Space below header */
+  }
+}
+
+/* --- Loader and Error States --- */
+.loading, .error-message-full {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.loading {
+  color: #28a745;
+}
+
+.error-message-full {
+  color: #dc3545;
+  text-align: center;
+  flex-direction: column;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1350px) { /* Adjust for slightly smaller wide screens */
+  .seller-navbar .navbar-container,
+  .seller-page-content {
+    max-width: 1100px; /* Reduce max-width */
+    padding: 0 25px; /* Slightly less padding */
+  }
+}
+
+@media (max-width: 992px) {
+  .seller-page-content {
+    grid-template-columns: 1fr; /* Stack columns on tablets */
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .seller-navbar .navbar-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0 15px; /* Smaller padding on small screens */
+  }
+
+  .seller-navbar .nav-buttons {
+    width: 100%;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+
+  .seller-navbar .nav-buttons .nav-btn {
+    flex: 1; /* Make buttons take equal width */
+    margin: 0 5px;
+    padding: 8px 10px; /* Smaller button padding */
+  }
+
+  .seller-page-content {
+    padding: 0 15px;
+  }
+
+  .seller-card {
+    padding: 25px; /* Slightly less padding in cards */
+  }
+
+  .seller-card h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .seller-navbar .logo {
+    font-size: 1.5rem;
+  }
+
+  .seller-navbar .nav-buttons {
+    flex-wrap: wrap; /* Allow buttons to wrap */
+    gap: 8px;
+  }
+
+  .seller-navbar .nav-buttons .nav-btn {
+    width: auto;
+    flex-grow: 1;
+  }
+
+  .seller-page-content {
+    padding: 0 10px;
+  }
+
+  .seller-card {
+    padding: 20px;
+  }
+
+  .seller-card h3 {
+    font-size: 1.3rem;
+  }
+}
+
+// Banned Company Warning Styles
+.ban-warning {
+  background-color: #fff0f0;
+  border-left: 4px solid #d32f2f;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &::before {
+    content: '⚠️';
+    font-size: 1.25rem;
+  }
+
+  .warning-text {
+    color: #d32f2f;
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.4;
+    
+    strong {
+      font-weight: 600;
+    }
+  }
+}
+
+// Product Restriction Notice
+.ban-notice {
+  background-color: #fff8e1;
+  padding: 1.25rem;
+  border-radius: 6px;
+  margin: 1.5rem 0;
+  border: 1px solid #ffe0b2;
+  text-align: center;
+
+  p {
+    color: #e65100;
+    margin: 0;
+    font-size: 0.95rem;
+    
+    & + p {
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// Disabled State Styles
+button:disabled {
+  position: relative;
+  opacity: 0.7;
+  cursor: not-allowed;
+  filter: grayscale(30%);
+  
+  &:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    z-index: 10;
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Additional Contextual Styles
+.seller-card {
+  &.banned-status {
+    position: relative;
+    
+    &::after {
+      content: 'RESTRICTED ACCESS';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(211, 47, 47, 0.9);
+      color: white;
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-radius: 4px 4px 0 0;
+    }
+  }
+}
+
+// Animation for attention
+@keyframes pulse-warning {
+  0% { opacity: 0.95; }
+  50% { opacity: 1; }
+  100% { opacity: 0.95; }
+}
+
+.ban-warning {
+  animation: pulse-warning 2s ease-in-out infinite;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .ban-warning {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  .ban-notice {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+}
